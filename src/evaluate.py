@@ -70,8 +70,10 @@ def main() -> None:
     proba = model.predict_proba(x_test)[:, 1]
 
     metrics = compute_metrics(y_test, proba, threshold)
+    # newline="\n": на Windows write_text иначе запишет CRLF, и хеш файла
+    # в dvc.lock не совпадёт с тем же файлом в Linux (Colab, CI).
     ensure_parent(METRICS_OUT).write_text(
-        json.dumps(metrics, indent=2) + "\n", encoding="utf-8"
+        json.dumps(metrics, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     write_csv(roc_points(y_test, proba), PLOT_OUT)
 
