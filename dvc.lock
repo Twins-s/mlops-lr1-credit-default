@@ -1,0 +1,153 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/credit.csv
+      hash: md5
+      md5: 900c929a34d6fc37bbe674c78b2a1cbe
+      size: 1197425
+    - path: src/prepare.py
+      hash: md5
+      md5: 3c18d16a83c71fc359c3c59f1dabdf52
+      size: 3004
+    - path: src/schema.py
+      hash: md5
+      md5: 61f189958fdbc091417ca09535b28ac1
+      size: 2646
+    - path: src/utils.py
+      hash: md5
+      md5: d3f8739f7b3e2860c52a6d45664b374f
+      size: 2264
+    params:
+      params.yaml:
+        data:
+          raw: data/raw/credit.csv
+          target: default
+          drop:
+          - ID
+          test_size: 0.2
+          split: stratified
+        train.seed: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 45a362df99fefe42dc04bca13cfbcbd7
+      size: 239678
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 96f392807baeb60e8a85dd885a25400d
+      size: 957945
+  featurize:
+    cmd: python -m src.featurize
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 45a362df99fefe42dc04bca13cfbcbd7
+      size: 239678
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 96f392807baeb60e8a85dd885a25400d
+      size: 957945
+    - path: src/featurize.py
+      hash: md5
+      md5: 979a542873cf2df1cd50acac5abf279c
+      size: 4014
+    - path: src/schema.py
+      hash: md5
+      md5: 61f189958fdbc091417ca09535b28ac1
+      size: 2646
+    - path: src/utils.py
+      hash: md5
+      md5: d3f8739f7b3e2860c52a6d45664b374f
+      size: 2264
+    params:
+      params.yaml:
+        data.drop:
+        - ID
+        data.target: default
+        featurize:
+          clean_categories: true
+          aggregates: true
+    outs:
+    - path: data/features/test.csv
+      hash: md5
+      md5: 56e918c857debdcce34216ed43e6060b
+      size: 359493
+    - path: data/features/train.csv
+      hash: md5
+      md5: 80da40f078f00a4609d6c33f1b9d9ac7
+      size: 1437965
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/features/train.csv
+      hash: md5
+      md5: 80da40f078f00a4609d6c33f1b9d9ac7
+      size: 1437965
+    - path: src/tracking.py
+      hash: md5
+      md5: 1550acb866c2cbc4fe9fddf02e456895
+      size: 1940
+    - path: src/train.py
+      hash: md5
+      md5: e1e1e30364024492112bbda4e03cc0ab
+      size: 3888
+    - path: src/utils.py
+      hash: md5
+      md5: d3f8739f7b3e2860c52a6d45664b374f
+      size: 2264
+    params:
+      params.yaml:
+        train:
+          model: gradient_boosting
+          n_estimators: 200
+          max_depth: 3
+          min_samples_leaf: 20
+          learning_rate: 0.05
+          subsample: 0.8
+          C: 1.0
+          class_weight: none
+          seed: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: ccfacd86bbe1ef27a1689d2949fd459e
+      size: 258706
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/features/test.csv
+      hash: md5
+      md5: 56e918c857debdcce34216ed43e6060b
+      size: 359493
+    - path: models/model.joblib
+      hash: md5
+      md5: ccfacd86bbe1ef27a1689d2949fd459e
+      size: 258706
+    - path: src/evaluate.py
+      hash: md5
+      md5: a89b0a1c5489a838767993dcf9d14896
+      size: 3080
+    - path: src/tracking.py
+      hash: md5
+      md5: 1550acb866c2cbc4fe9fddf02e456895
+      size: 1940
+    - path: src/utils.py
+      hash: md5
+      md5: d3f8739f7b3e2860c52a6d45664b374f
+      size: 2264
+    params:
+      params.yaml:
+        evaluate:
+          min_roc_auc: 0.7
+          threshold: 0.5
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 07bb810405d76817b21f440fc5bd62a5
+      size: 150
+    - path: reports/plots/roc.csv
+      hash: md5
+      md5: 1eacf40ae3c1ecee9820a5a558570176
+      size: 1345

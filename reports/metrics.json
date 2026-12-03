@@ -1,0 +1,9 @@
+{
+  "roc_auc": 0.7628,
+  "pr_auc": 0.5499,
+  "f1": 0.4505,
+  "precision": 0.7092,
+  "recall": 0.33,
+  "accuracy": 0.8081,
+  "n_test": 2543
+}
