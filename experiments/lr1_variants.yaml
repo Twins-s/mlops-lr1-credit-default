@@ -1,0 +1,20 @@
+# Конфигурации для сравнения (scripts/compare_configs.py).
+# Ключ — имя конфигурации, значение — переопределения params.yaml.
+# Код при этом не меняется: всё задаётся параметрами.
+
+# Способ разбиения при базовой модели
+split-stratified (база): {}
+split-random:
+  data.split: random
+split-ordered:
+  data.split: ordered
+
+# Вторая и третья модели при том же разбиении
+random-forest:
+  train.model: random_forest
+  train.n_estimators: 300
+  train.max_depth: 10
+  train.min_samples_leaf: 20
+logistic-regression:
+  train.model: logistic_regression
+  train.C: 1.0
