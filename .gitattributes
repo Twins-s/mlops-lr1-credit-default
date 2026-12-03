@@ -1,0 +1,6 @@
+# Единые окончания строк на всех ОС: от них зависят хеши DVC у кода и params.yaml.
+* text=auto eol=lf
+*.ipynb text eol=lf
+*.png binary
+*.docx binary
+*.joblib binary

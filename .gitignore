@@ -1,0 +1,21 @@
+# Окружение
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Данные: внешний источник — вне Git и вне DVC;
+# остальное отслеживает DVC (свои .gitignore он пишет сам)
+data/external/
+
+# Служебные файлы MLflow (ЛР2+)
+reports/run_id.txt
+reports/model_uri.txt
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Локальные секреты
+.env
